@@ -19,6 +19,12 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Check JavaScript module syntax
+        run: |
+          node --input-type=module --check < src/app.js
+          node --input-type=module --check < src/carousel-utils.mjs
+      - name: Test carousel navigation
+        run: npm test
       - name: Build Tailwind stylesheet
         run: npm run build
       - name: Check JavaScript syntax
