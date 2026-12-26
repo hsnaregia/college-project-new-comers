@@ -60,6 +60,8 @@ function makeKeyboardAccessible(element) {
 
 makeKeyboardAccessible(socialButton);
 makeKeyboardAccessible(exitButton);
+makeKeyboardAccessible(nextButton);
+makeKeyboardAccessible(backButton);
 makeKeyboardAccessible(basijButton);
 makeKeyboardAccessible(anjomanButton);
 
