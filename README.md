@@ -1,0 +1,71 @@
+# College Newcomers Guide
+
+A student-oriented university information page created as a college project. It brings together introductory media, practical video guides, and contact links for student organizations.
+
+## Features
+
+- University and student-association introduction
+- Embedded Aparat tutorial videos
+- Previous/next tutorial navigation
+- Contact modal for student organizations
+- Telegram and Instagram links
+- Responsive layout styled with Tailwind CSS
+- Keyboard-accessible modal and interactive controls
+
+## Tech Stack
+
+- HTML
+- Tailwind CSS 3
+- Vanilla JavaScript
+- Embedded Aparat videos
+
+## Getting Started
+
+Requirements: Node.js and npm.
+
+Install the Tailwind CSS development dependency:
+
+```bash
+npm install
+```
+
+Build the stylesheet:
+
+```bash
+npx tailwindcss -i ./src/input.css -o ./dist/output.css
+```
+
+For automatic rebuilding during development:
+
+```bash
+npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch
+```
+
+Run a local static server from the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/src/index.html`.
+
+## Project Structure
+
+```text
+college-project-new-comers/
+├── assets/
+│   └── pics/
+├── dist/
+│   └── output.css
+├── src/
+│   ├── animations.css
+│   ├── app.js
+│   ├── index.html
+│   └── input.css
+├── package.json
+└── tailwind.config.js
+```
+
+## Notes
+
+The video player content is hosted by Aparat and requires an internet connection. This project is a static front-end guide; it does not include a backend, student login, or content-management system.
