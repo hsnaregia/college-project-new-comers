@@ -32,13 +32,13 @@ npm install
 Build the stylesheet:
 
 ```bash
-npx tailwindcss -i ./src/input.css -o ./dist/output.css
+npm run build
 ```
 
 For automatic rebuilding during development:
 
 ```bash
-npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch
+npm run watch:css
 ```
 
 Run a local static server from the repository root:
@@ -69,3 +69,7 @@ college-project-new-comers/
 ## Notes
 
 The video player content is hosted by Aparat and requires an internet connection. This project is a static front-end guide; it does not include a backend, student login, or content-management system.
+
+## Continuous Integration
+
+GitHub Actions installs the locked dependencies, builds the Tailwind stylesheet, and checks the application JavaScript syntax on pull requests and pushes to `main`. Embedded video playback and touch behavior still need browser verification.
