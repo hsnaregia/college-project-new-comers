@@ -1,3 +1,5 @@
+import { getNextSlideIndex, getWrappedSlideIndex } from "./carousel-utils.mjs";
+
 const exitButton = document.getElementById('exit');
 const basijButton = document.getElementById('box_1');
 const anjomanButton = document.getElementById('box_2');
@@ -21,7 +23,7 @@ function setVisible(element, visible) {
 
 function showSlide(index) {
   if (!slides.length) return;
-  activeSlide = (index + slides.length) % slides.length;
+  activeSlide = getWrappedSlideIndex(index, slides.length);
   slides.forEach((slide, slideIndex) => {
     const active = slideIndex === activeSlide;
     slide.classList.toggle('activing', active);
@@ -75,8 +77,8 @@ anjomanButton?.addEventListener('click', () => {
   setVisible(anjomanButton, false);
   setVisible(anjomanLinks, true);
 });
-nextButton?.addEventListener('click', () => showSlide(activeSlide + 1));
-backButton?.addEventListener('click', () => showSlide(activeSlide - 1));
+nextButton?.addEventListener('click', () => showSlide(getNextSlideIndex(activeSlide, slides.length, 1)));
+backButton?.addEventListener('click', () => showSlide(getNextSlideIndex(activeSlide, slides.length, -1)));
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && modal?.classList.contains('show')) {
