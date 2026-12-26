@@ -1,101 +1,85 @@
-const exit =document.getElementById('exit');
-const basij = document.getElementById('box_1');
-const anjoman = document.getElementById('box_2');
-const basij_box = document.getElementById('box_media');
-const anjoman_box = document.getElementById('box_media2');
-const social = document.getElementById('social_btn');
+const exitButton = document.getElementById('exit');
+const basijButton = document.getElementById('box_1');
+const anjomanButton = document.getElementById('box_2');
+const basijLinks = document.getElementById('box_media');
+const anjomanLinks = document.getElementById('box_media2');
+const socialButton = document.getElementById('social_btn');
 const main = document.getElementById('main');
 const modal = document.getElementById('modal');
+const slides = ['vid1', 'vid2', 'vid3', 'vid4']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+const nextButton = document.getElementById('next');
+const backButton = document.getElementById('back');
+let activeSlide = 0;
 
-const vid1 = document.getElementById('vid1');
-const vid2=document.getElementById('vid2');
-const vid3 = document.getElementById('vid3');
-const vid4 = document.getElementById('vid4');
-const next=  document.getElementById('next');
-const back = document.getElementById('back');
-function start(){
-    social.addEventListener('click' ,function (){
-        main.classList.remove('show');
-        main.classList.add('hide');
-        modal.classList.add('show');
-        modal.classList.remove('hide')
-    })
-    exit.addEventListener('click', function (){
-        modal.classList.add('hide');
-        modal.classList.remove('show');
-        main.classList.add('show');
-        main.classList.remove('hide');
-        basij.classList.add('show');
-        basij.classList.remove('hide');
-        basij_box.classList.add('hide');
-        basij_box.classList.remove('show');
-        anjoman.classList.add('show');
-        anjoman.classList.remove('hide');
-        anjoman_box.classList.add('hide');
-        anjoman_box.classList.remove('show');
-    })
-    basij.addEventListener('click',function (){
-        basij.classList.add('hide');
-        basij.classList.remove('show');
-        basij_box.classList.add('show');
-        basij_box.classList.remove('hide');
-    })
-    anjoman.addEventListener('click' , function (){
-        anjoman.classList.add('hide');
-        anjoman.classList.remove('show');
-        anjoman_box.classList.add('show');
-        anjoman_box.classList.remove('hide');
-    })
-    next.addEventListener('click' , function (){
-        if(vid1.classList.contains('activing')){
-            vid1.classList.remove('activing');
-            vid1.classList.add('hide');
-            vid2.classList.add('activing');
-            vid2.classList.remove('hide');
-            
-        }else if(vid2.classList.contains('activing')){
-            vid2.classList.remove('activing');
-            vid2.classList.add('hide');
-            vid3.classList.add('activing');
-            vid3.classList.remove('hide');
-        }else if(vid3.classList.contains('activing')){
-            vid3.classList.remove('activing');
-            vid3.classList.add('hide');
-            vid4.classList.add('activing');
-            vid4.classList.remove('hide');
-        }else if(vid4.classList.contains('activing')){
-            vid4.classList.remove('activing');
-            vid4.classList.add('hide');
-            vid1.classList.add('activing');
-            vid1.classList.remove('hide');
-        }
-    })
-    back.addEventListener('click' , function (){
-        if(vid1.classList.contains('activing')){
-            vid1.classList.remove('activing');
-            vid1.classList.add('hide');
-            vid4.classList.add('activing');
-            vid4.classList.remove('hide');
-        }else if(vid2.classList.contains('activing')){
-            vid2.classList.remove('activing');
-            vid2.classList.add('hide');
-            vid1.classList.add('activing');
-            vid1.classList.remove('hide');
-        }else if(vid3.classList.contains('activing')){
-            vid3.classList.remove('activing');
-            vid3.classList.add('hide');
-            vid2.classList.add('activing');
-            vid2.classList.remove('hide');
-        }else if(vid4.classList.contains('activing')){
-            vid4.classList.remove('activing');
-            vid4.classList.add('hide');
-            vid3.classList.add('activing');
-            vid3.classList.remove('hide');
-        }
-    })
-
-   
+function setVisible(element, visible) {
+  if (!element) return;
+  element.classList.toggle('show', visible);
+  element.classList.toggle('hide', !visible);
 }
 
+function showSlide(index) {
+  if (!slides.length) return;
+  activeSlide = (index + slides.length) % slides.length;
+  slides.forEach((slide, slideIndex) => {
+    const active = slideIndex === activeSlide;
+    slide.classList.toggle('activing', active);
+    setVisible(slide, active);
+    slide.setAttribute('aria-hidden', String(!active));
+  });
+}
 
-start();
+function openModal() {
+  setVisible(main, false);
+  setVisible(modal, true);
+  basijButton?.focus();
+}
+
+function closeModal() {
+  setVisible(modal, false);
+  setVisible(main, true);
+  setVisible(basijButton, true);
+  setVisible(anjomanButton, true);
+  setVisible(basijLinks, false);
+  setVisible(anjomanLinks, false);
+  socialButton?.focus();
+}
+
+function makeKeyboardAccessible(element) {
+  if (!element) return;
+  element.setAttribute('role', 'button');
+  element.tabIndex = 0;
+  element.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      element.click();
+    }
+  });
+}
+
+makeKeyboardAccessible(socialButton);
+makeKeyboardAccessible(exitButton);
+makeKeyboardAccessible(basijButton);
+makeKeyboardAccessible(anjomanButton);
+
+socialButton?.addEventListener('click', openModal);
+exitButton?.addEventListener('click', closeModal);
+basijButton?.addEventListener('click', () => {
+  setVisible(basijButton, false);
+  setVisible(basijLinks, true);
+});
+anjomanButton?.addEventListener('click', () => {
+  setVisible(anjomanButton, false);
+  setVisible(anjomanLinks, true);
+});
+nextButton?.addEventListener('click', () => showSlide(activeSlide + 1));
+backButton?.addEventListener('click', () => showSlide(activeSlide - 1));
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && modal?.classList.contains('show')) {
+    closeModal();
+  }
+});
+
+showSlide(0);
