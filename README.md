@@ -6,7 +6,8 @@ A student-oriented university information page created as a college project. It 
 
 - University and student-association introduction
 - Embedded Aparat tutorial videos
-- Previous/next tutorial navigation
+- Previous/next tutorial navigation with wrap-around behavior
+- Unit tests for carousel boundary navigation
 - Contact modal for student organizations
 - Telegram and Instagram links
 - Responsive layout styled with Tailwind CSS
@@ -73,3 +74,7 @@ The video player content is hosted by Aparat and requires an internet connection
 ## Continuous Integration
 
 GitHub Actions installs the locked dependencies, builds the Tailwind stylesheet, and checks the application JavaScript syntax on pull requests and pushes to `main`. Embedded video playback and touch behavior still need browser verification.
+
+## Continuous Integration
+
+GitHub Actions runs JavaScript module syntax checks, the carousel navigation unit tests, and the Tailwind production build on pull requests and pushes to `main`. Embedded video playback and modal behavior still require browser verification.
